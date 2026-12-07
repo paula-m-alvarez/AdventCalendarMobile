@@ -11,8 +11,8 @@ const MOVIES = [
     boxColor: 'box-yellow',
     cover: 'assets/covers/caja-01.png',
     fallbackSvg: 'cocoa',
-    titleEs: 'Mi Pobre Angelito',
-    titleEn: 'Home Alone',
+    titleEs: 'Algo de Tiffany',
+    titleEn: 'Something from Tiffanys',
     poster: 'assets/posters/dia-01.jpg'
   },
   {
@@ -23,8 +23,8 @@ const MOVIES = [
     boxColor: 'box-green',
     cover: 'assets/covers/caja-02.png',
     fallbackSvg: 'sweater',
-    titleEs: 'El Descanso',
-    titleEn: 'The Holiday',
+    titleEs: 'Que duro es el amor',
+    titleEn: 'Love Hard',
     poster: 'assets/posters/dia-02.jpg'
   },
   {
@@ -35,8 +35,8 @@ const MOVIES = [
     boxColor: 'box-pink',
     cover: 'assets/covers/caja-03.png',
     fallbackSvg: 'snowman',
-    titleEs: 'Klaus',
-    titleEn: 'Klaus',
+    titleEs: 'Atrapada en las vacacione',
+    titleEn: 'In a Holidaze',
     poster: 'assets/posters/dia-03.jpg'
   },
   {
@@ -47,8 +47,8 @@ const MOVIES = [
     boxColor: 'box-red',
     cover: 'assets/covers/caja-04.png',
     fallbackSvg: 'carTree',
-    titleEs: 'El Grinch',
-    titleEn: 'How the Grinch Stole Christmas',
+    titleEs: '(Re)Cambio de Princesas',
+    titleEn: 'The Princess Switch',
     poster: 'assets/posters/dia-04.jpg'
   },
   {
@@ -59,8 +59,8 @@ const MOVIES = [
     boxColor: 'box-yellow',
     cover: 'assets/covers/caja-05.png',
     fallbackSvg: 'reindeer',
-    titleEs: 'Realmente Amor',
-    titleEn: 'Love Actually',
+    titleEs: 'Navidad de Golpe',
+    titleEn: 'Falling for Christmas',
     poster: 'assets/posters/dia-05.jpg'
   },
   {
@@ -71,8 +71,8 @@ const MOVIES = [
     boxColor: 'box-green',
     cover: 'assets/covers/caja-06.png',
     fallbackSvg: 'mittens',
-    titleEs: 'El Expreso Polar',
-    titleEn: 'The Polar Express',
+    titleEs: 'El Descanso',
+    titleEn: 'The Holiday',
     poster: 'assets/posters/dia-06.jpg'
   },
   {
@@ -83,8 +83,8 @@ const MOVIES = [
     boxColor: 'box-red',
     cover: 'assets/covers/caja-07.png',
     fallbackSvg: 'santa',
-    titleEs: 'Crónicas de Navidad',
-    titleEn: 'The Christmas Chronicles',
+    titleEs: 'La estacion de la Felicidas',
+    titleEn: 'Love Actually',
     poster: 'assets/posters/dia-07.jpg'
   },
 
@@ -97,8 +97,8 @@ const MOVIES = [
     boxColor: 'box-red',
     cover: 'assets/covers/caja-08.png',
     fallbackSvg: 'champagne',
-    titleEs: 'Año Nuevo',
-    titleEn: "New Year's Eve",
+    titleEs: 'Nuestro Secreto',
+    titleEn: "Our Little Secret",
     poster: 'assets/posters/dia-08.jpg'
   },
   {
@@ -109,8 +109,8 @@ const MOVIES = [
     boxColor: 'box-yellow',
     cover: 'assets/covers/caja-09.png',
     fallbackSvg: 'clock',
-    titleEs: 'Cuando Harry Conoció a Sally',
-    titleEn: 'When Harry Met Sally...',
+    titleEs: 'La Estacion de la Felicidad',
+    titleEn: 'Happiest Season',
     poster: 'assets/posters/dia-09.jpg'
   },
   {
@@ -121,8 +121,8 @@ const MOVIES = [
     boxColor: 'box-green',
     cover: 'assets/covers/caja-10.png',
     fallbackSvg: 'gift',
-    titleEs: 'El Diario de Bridget Jones',
-    titleEn: "Bridget Jones's Diary",
+    titleEs: 'Como en Casa en Ningun Sitio',
+    titleEn: "Four Christmases",
     poster: 'assets/posters/dia-10.jpg'
   },
   {
@@ -133,8 +133,8 @@ const MOVIES = [
     boxColor: 'box-pink',
     cover: 'assets/covers/caja-11.png',
     fallbackSvg: 'gingerbread',
-    titleEs: 'Cuestión de Tiempo',
-    titleEn: 'About Time',
+    titleEs: 'Noelle',
+    titleEn: 'Noelle',
     poster: 'assets/posters/dia-11.jpg'
   },
   {
@@ -145,8 +145,8 @@ const MOVIES = [
     boxColor: 'box-yellow',
     cover: 'assets/covers/caja-12.png',
     fallbackSvg: 'fireworks',
-    titleEs: 'El Gran Gatsby',
-    titleEn: 'The Great Gatsby',
+    titleEs: 'El diario de Bridget Jones',
+    titleEn: 'The Diary of Bridget Jones',
     poster: 'assets/posters/dia-12.jpg'
   },
   {
@@ -157,8 +157,8 @@ const MOVIES = [
     boxColor: 'box-red',
     cover: 'assets/covers/caja-13.png',
     fallbackSvg: 'candyCane',
-    titleEs: 'Forrest Gump',
-    titleEn: 'Forrest Gump',
+    titleEs: 'Amor de Calendario',
+    titleEn: 'Holidate',
     poster: 'assets/posters/dia-13.jpg'
   },
   {
@@ -169,8 +169,8 @@ const MOVIES = [
     boxColor: 'box-green',
     cover: 'assets/covers/caja-14.png',
     fallbackSvg: 'starSparkle',
-    titleEs: 'La La Land',
-    titleEn: 'La La Land',
+    titleEs: 'Palm Springs',
+    titleEn: 'Palm Springs',
     poster: 'assets/posters/dia-14.jpg'
   }
 ];

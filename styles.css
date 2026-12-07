@@ -320,17 +320,6 @@ body.theme-newyear .bulb:nth-child(even) {
 .box-red    { background-color: var(--box-red);    color: var(--box-red-num); }
 .box-pink   { background-color: var(--box-pink);   color: var(--box-pink-num); }
 
-/* Estrellitas decorativas sutiles como en la referencia */
-.day-card::after {
-  content: '✦';
-  position: absolute;
-  bottom: 6px;
-  right: 8px;
-  font-size: 0.75rem;
-  opacity: 0.55;
-  pointer-events: none;
-}
-
 /* Fecha del mes en la esquina de cada caja */
 .day-date {
   position: absolute;
