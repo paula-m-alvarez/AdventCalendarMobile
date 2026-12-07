@@ -1,11 +1,12 @@
-const STORAGE_KEY = 'advent_movies_calendar_v2';
+const STORAGE_KEY = 'advent_movies_calendar_v3';
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-// EDITÁ ESTA LISTA CON TUS 14 PELÍCULAS, SUS PÓSTERS Y LAS IMÁGENES DE CADA CAJA
 const MOVIES = [
-  // --- SEMANA 1: NAVIDAD (Días 1 al 7) ---
+  // --- SEMANA 1: NAVIDAD (18 al 24 de Diciembre) ---
   {
     day: 1,
+    dateNum: '18',
+    month: 'DIC',
     phase: 'Navidad',
     boxColor: 'box-yellow',
     cover: 'assets/covers/caja-01.png',
@@ -16,6 +17,8 @@ const MOVIES = [
   },
   {
     day: 2,
+    dateNum: '19',
+    month: 'DIC',
     phase: 'Navidad',
     boxColor: 'box-green',
     cover: 'assets/covers/caja-02.png',
@@ -26,6 +29,8 @@ const MOVIES = [
   },
   {
     day: 3,
+    dateNum: '20',
+    month: 'DIC',
     phase: 'Navidad',
     boxColor: 'box-pink',
     cover: 'assets/covers/caja-03.png',
@@ -36,6 +41,8 @@ const MOVIES = [
   },
   {
     day: 4,
+    dateNum: '21',
+    month: 'DIC',
     phase: 'Navidad',
     boxColor: 'box-red',
     cover: 'assets/covers/caja-04.png',
@@ -46,6 +53,8 @@ const MOVIES = [
   },
   {
     day: 5,
+    dateNum: '22',
+    month: 'DIC',
     phase: 'Navidad',
     boxColor: 'box-yellow',
     cover: 'assets/covers/caja-05.png',
@@ -56,6 +65,8 @@ const MOVIES = [
   },
   {
     day: 6,
+    dateNum: '23',
+    month: 'DIC',
     phase: 'Navidad',
     boxColor: 'box-green',
     cover: 'assets/covers/caja-06.png',
@@ -66,6 +77,8 @@ const MOVIES = [
   },
   {
     day: 7,
+    dateNum: '24',
+    month: 'DIC',
     phase: 'Navidad',
     boxColor: 'box-red',
     cover: 'assets/covers/caja-07.png',
@@ -75,9 +88,11 @@ const MOVIES = [
     poster: 'assets/posters/dia-07.jpg'
   },
 
-  // --- SEMANA 2: AÑO NUEVO (Días 8 al 14) ---
+  // --- SEMANA 2: AÑO NUEVO (25 al 31 de Diciembre) ---
   {
     day: 8,
+    dateNum: '25',
+    month: 'DIC',
     phase: 'Año Nuevo',
     boxColor: 'box-red',
     cover: 'assets/covers/caja-08.png',
@@ -88,6 +103,8 @@ const MOVIES = [
   },
   {
     day: 9,
+    dateNum: '26',
+    month: 'DIC',
     phase: 'Año Nuevo',
     boxColor: 'box-yellow',
     cover: 'assets/covers/caja-09.png',
@@ -98,6 +115,8 @@ const MOVIES = [
   },
   {
     day: 10,
+    dateNum: '27',
+    month: 'DIC',
     phase: 'Año Nuevo',
     boxColor: 'box-green',
     cover: 'assets/covers/caja-10.png',
@@ -108,6 +127,8 @@ const MOVIES = [
   },
   {
     day: 11,
+    dateNum: '28',
+    month: 'DIC',
     phase: 'Año Nuevo',
     boxColor: 'box-pink',
     cover: 'assets/covers/caja-11.png',
@@ -118,6 +139,8 @@ const MOVIES = [
   },
   {
     day: 12,
+    dateNum: '29',
+    month: 'DIC',
     phase: 'Año Nuevo',
     boxColor: 'box-yellow',
     cover: 'assets/covers/caja-12.png',
@@ -128,6 +151,8 @@ const MOVIES = [
   },
   {
     day: 13,
+    dateNum: '30',
+    month: 'DIC',
     phase: 'Año Nuevo',
     boxColor: 'box-red',
     cover: 'assets/covers/caja-13.png',
@@ -138,6 +163,8 @@ const MOVIES = [
   },
   {
     day: 14,
+    dateNum: '31',
+    month: 'DIC',
     phase: 'Año Nuevo',
     boxColor: 'box-green',
     cover: 'assets/covers/caja-14.png',
@@ -202,6 +229,8 @@ function updateTheme(unlockedCount) {
   }
 }
 
+let currentModalMovie = null;
+
 function renderCalendar() {
   const unlockedCount = getUnlockedCount();
   updateTheme(unlockedCount);
@@ -233,14 +262,16 @@ function renderCalendar() {
     }
 
     card.innerHTML = `
-      <span class="day-number">${movie.day}</span>
+      <div class="day-date">
+        <span class="date-num">${movie.dateNum}</span>
+        <span class="date-month">${movie.month}</span>
+      </div>
       <div class="box-art">
-        <img src="${movie.cover}" alt="Día ${movie.day}" />
+        <img src="${movie.cover}" alt="${movie.dateNum} ${movie.month}" />
       </div>
       ${badgeHtml}
     `;
 
-    // Si todavía no cargaste la imagen de la caja en assets/covers/, muestra la ilustración SVG
     const imgEl = card.querySelector('img');
     imgEl.onerror = () => {
       const artContainer = card.querySelector('.box-art');
@@ -248,7 +279,7 @@ function renderCalendar() {
     };
 
     if (isUnlocked) {
-      card.addEventListener('click', () => openGift(movie, !isOpened));
+      card.addEventListener('click', () => openGiftModal(movie, !isOpened));
     }
 
     if (movie.day <= 7) {
@@ -259,23 +290,25 @@ function renderCalendar() {
   });
 }
 
-function openGift(movie, isFirstOpen) {
-  if (isFirstOpen) {
-    state.openedDays.push(movie.day);
-    saveState(state);
-    renderCalendar();
-    launchConfetti(movie.day >= 8);
-  }
+function openGiftModal(movie, showGiftFirst) {
+  currentModalMovie = movie;
 
   const modal = document.getElementById('movie-modal');
   const tag = document.getElementById('modal-tag');
+  const giftStage = document.getElementById('gift-stage');
+  const giftBoxBtn = document.getElementById('gift-box-btn');
+  const giftDateTag = document.getElementById('gift-date-tag');
+  const revealStage = document.getElementById('reveal-stage');
+
   const posterWrapper = document.getElementById('poster-wrapper');
   const posterImg = document.getElementById('modal-poster');
   const fallbackPath = document.getElementById('fallback-path');
   const titleEs = document.getElementById('modal-title-es');
   const titleEn = document.getElementById('modal-title-en');
 
-  tag.textContent = `DÍA ${movie.day} • ${movie.phase.toUpperCase()}`;
+  // Precargamos los datos de la película
+  tag.textContent = `${movie.dateNum} DE DICIEMBRE • ${movie.phase.toUpperCase()}`;
+  giftDateTag.textContent = `${movie.dateNum} ${movie.month}`;
   titleEs.textContent = movie.titleEs;
   titleEn.textContent = movie.titleEn;
   fallbackPath.textContent = movie.poster;
@@ -284,14 +317,61 @@ function openGift(movie, isFirstOpen) {
   posterImg.onerror = () => posterWrapper.classList.add('no-image');
   posterImg.src = movie.poster;
 
+  // Reseteamos estado de la caja de regalo
+  giftBoxBtn.classList.remove('unwrapping');
+  giftBoxBtn.disabled = false;
+
+  if (showGiftFirst) {
+    giftStage.hidden = false;
+    revealStage.hidden = true;
+  } else {
+    giftStage.hidden = true;
+    revealStage.hidden = false;
+  }
+
   modal.classList.add('open');
   modal.setAttribute('aria-hidden', 'false');
 }
+
+// Al tocar el paquete de regalo dentro del modal
+document.getElementById('gift-box-btn').addEventListener('click', () => {
+  if (!currentModalMovie) return;
+
+  const giftBoxBtn = document.getElementById('gift-box-btn');
+  const giftStage = document.getElementById('gift-stage');
+  const revealStage = document.getElementById('reveal-stage');
+
+  if (giftBoxBtn.disabled) return;
+  giftBoxBtn.disabled = true;
+  giftBoxBtn.classList.add('unwrapping');
+
+  // Guarda el día como abierto si es la primera vez
+  if (!state.openedDays.includes(currentModalMovie.day)) {
+    state.openedDays.push(currentModalMovie.day);
+    saveState(state);
+    renderCalendar();
+  }
+
+  // Espera a que termine de saltar la tapa, tira confeti y revela el póster
+  setTimeout(() => {
+    giftStage.hidden = true;
+    revealStage.hidden = false;
+    launchConfetti(currentModalMovie.day >= 8);
+  }, 560);
+});
+
+// Botón para volver a ver la animación del regalo si ya estaba abierto
+document.getElementById('replay-gift-btn').addEventListener('click', () => {
+  if (currentModalMovie) {
+    openGiftModal(currentModalMovie, true);
+  }
+});
 
 function closeModal() {
   const modal = document.getElementById('movie-modal');
   modal.classList.remove('open');
   modal.setAttribute('aria-hidden', 'true');
+  currentModalMovie = null;
 }
 
 function launchConfetti(isNewYear) {
@@ -301,9 +381,9 @@ function launchConfetti(isNewYear) {
     : ['#9e1f32', '#536b33', '#fbe69e', '#f5b4b0'];
 
   confetti({
-    particleCount: 80,
-    spread: 65,
-    origin: { y: 0.65 },
+    particleCount: 85,
+    spread: 70,
+    origin: { y: 0.62 },
     colors
   });
 }
@@ -331,7 +411,8 @@ function updateCountdown() {
   const minutes = String(Math.floor((remaining / (1000 * 60)) % 60)).padStart(2, '0');
   const seconds = String(Math.floor((remaining / 1000) % 60)).padStart(2, '0');
 
-  labelEl.textContent = `Día ${unlockedCount + 1} en:`;
+  const nextMovie = MOVIES[unlockedCount];
+  labelEl.textContent = `${nextMovie.dateNum} ${nextMovie.month} en:`;
   timerEl.textContent = `${hours}h ${minutes}m ${seconds}s`;
 }
 

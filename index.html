@@ -51,21 +51,21 @@
     </div>
   </header>
 
-  <main class="container">
-    <!-- Bloque 1: Navidad (Días 1 al 7) -->
+<main class="container">
+    <!-- Bloque 1: Navidad (18 al 24 de Diciembre) -->
     <section class="calendar-section">
       <div class="section-header">
-        <h2>RUMBO A NAVIDAD</h2>
-        <span>Días 1 al 7</span>
+        <h2>Camino a Navidad</h2>
+        <span>18 al 24 de Dic</span>
       </div>
       <div class="bento-grid week-christmas" id="grid-christmas"></div>
     </section>
 
-    <!-- Bloque 2: Año Nuevo (Días 8 al 14) -->
+    <!-- Bloque 2: Año Nuevo (25 al 31 de Diciembre) -->
     <section class="calendar-section">
       <div class="section-header">
-        <h2>RUMBO A AÑO NUEVO</h2>
-        <span>Días 8 al 14</span>
+        <h2>Llegando al 2027</h2>
+        <span>25 al 31 de Dic</span>
       </div>
       <div class="bento-grid week-newyear" id="grid-newyear"></div>
     </section>
@@ -74,42 +74,61 @@
   <footer class="app-footer">
     <span>Hecho con amor by <strong>Pau Alvarez</strong></span>
     <svg class="footer-reindeer" viewBox="0 0 64 64" aria-hidden="true">
-      <!-- Cuernos -->
       <path d="M22 22 L16 10 M19 16 L13 15 M42 22 L48 10 M45 16 L51 15" stroke="#7c4a27" stroke-width="3" stroke-linecap="round" fill="none"/>
-      <!-- Orejas -->
       <ellipse cx="18" cy="26" rx="5" ry="3" transform="rotate(-25 18 26)" fill="#b47849"/>
       <ellipse cx="46" cy="26" rx="5" ry="3" transform="rotate(25 46 26)" fill="#b47849"/>
-      <!-- Cabeza -->
       <circle cx="32" cy="36" r="15" fill="#b47849"/>
-      <!-- Hocico -->
       <ellipse cx="32" cy="42" rx="8" ry="6" fill="#e6be9a"/>
-      <!-- Ojos -->
       <circle cx="27" cy="33" r="2" fill="#2c2623"/>
       <circle cx="37" cy="33" r="2" fill="#2c2623"/>
-      <!-- Nariz roja -->
       <circle cx="32" cy="40" r="3.5" fill="#c81d37"/>
       <circle cx="31" cy="39" r="1" fill="#ffffff" opacity="0.85"/>
     </svg>
   </footer>
 
-  <!-- Modal de Película Desbloqueada -->
+  <!-- Modal con Paquete de Regalo + Película -->
   <div class="modal-backdrop" id="movie-modal" aria-hidden="true">
     <div class="modal-card" role="dialog" aria-modal="true">
       <button class="modal-close" id="modal-close" aria-label="Cerrar">&times;</button>
 
-      <div class="modal-tag" id="modal-tag">DÍA 1 • NAVIDAD</div>
+      <div class="modal-tag" id="modal-tag">18 DE DICIEMBRE • NAVIDAD</div>
 
-      <div class="poster-wrapper" id="poster-wrapper">
-        <img id="modal-poster" src="" alt="Póster de la película" />
-        <div class="poster-fallback" id="poster-fallback">
-          <span class="fallback-icon">🎬</span>
-          <span class="fallback-text">Agregá el póster en<br><code id="fallback-path"></code></span>
-        </div>
+      <!-- PASO 1: Paquete de regalo cerrado -->
+      <div class="gift-stage" id="gift-stage">
+        <button type="button" class="gift-box-btn" id="gift-box-btn" aria-label="Abrir regalo">
+          <div class="gift-lid">
+            <div class="gift-bow">
+              <span class="bow-loop left"></span>
+              <span class="bow-loop right"></span>
+              <span class="bow-knot"></span>
+            </div>
+            <div class="lid-ribbon"></div>
+          </div>
+          <div class="gift-base">
+            <div class="base-ribbon-v"></div>
+            <div class="base-ribbon-h"></div>
+            <span class="gift-date-tag" id="gift-date-tag">18 DIC</span>
+          </div>
+        </button>
+        <p class="gift-hint" id="gift-hint">✨ Tocá el regalo para abrirlo ✨</p>
       </div>
 
-      <div class="movie-info">
-        <h3 class="title-es" id="modal-title-es">Título en Español</h3>
-        <p class="title-en" id="modal-title-en">Original Title in English</p>
+      <!-- PASO 2: Película revelada -->
+      <div class="reveal-stage" id="reveal-stage" hidden>
+        <div class="poster-wrapper" id="poster-wrapper">
+          <img id="modal-poster" src="" alt="Póster de la película" />
+          <div class="poster-fallback" id="poster-fallback">
+            <span class="fallback-icon">🎬</span>
+            <span class="fallback-text">Agregá el póster en<br><code id="fallback-path"></code></span>
+          </div>
+        </div>
+
+        <div class="movie-info">
+          <h3 class="title-es" id="modal-title-es">Título en Español</h3>
+          <p class="title-en" id="modal-title-en">Original Title in English</p>
+        </div>
+
+        <button type="button" class="replay-btn" id="replay-gift-btn">🎁 Volver a abrir regalo</button>
       </div>
     </div>
   </div>
