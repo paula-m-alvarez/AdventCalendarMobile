@@ -10,7 +10,7 @@ const MOVIES = [
     phase: 'Navidad',
     boxColor: 'box-yellow',
     cover: 'assets/covers/caja-01.png',
-    fallbackSvg: 'cocoa',
+    fallbackSvg: 'mug',
     titleEs: 'Algo de Tiffany',
     titleEn: 'Something from Tiffanys',
     poster: 'assets/posters/dia-01.jpg'
@@ -22,7 +22,7 @@ const MOVIES = [
     phase: 'Navidad',
     boxColor: 'box-green',
     cover: 'assets/covers/caja-02.png',
-    fallbackSvg: 'sweater',
+    fallbackSvg: 'mistletoe',
     titleEs: 'Que duro es el amor',
     titleEn: 'Love Hard',
     poster: 'assets/posters/dia-02.jpg'
@@ -120,7 +120,7 @@ const MOVIES = [
     phase: 'Año Nuevo',
     boxColor: 'box-green',
     cover: 'assets/covers/caja-10.png',
-    fallbackSvg: 'gift',
+    fallbackSvg: 'pandulce',
     titleEs: 'Como en Casa en Ningun Sitio',
     titleEn: "Four Christmases",
     poster: 'assets/posters/dia-10.jpg'
@@ -144,7 +144,7 @@ const MOVIES = [
     phase: 'Año Nuevo',
     boxColor: 'box-blue',
     cover: 'assets/covers/caja-12.png',
-    fallbackSvg: 'fireworks',
+    fallbackSvg: 'bell',
     titleEs: 'El diario de Bridget Jones',
     titleEn: 'The Diary of Bridget Jones',
     poster: 'assets/posters/dia-12.jpg'
@@ -189,7 +189,9 @@ const FALLBACK_SVGS = {
   gift: `<svg viewBox="0 0 80 80"><rect x="20" y="30" width="40" height="32" rx="4" fill="#c81d37"/><rect x="17" y="24" width="46" height="8" rx="3" fill="#e11d48"/><rect x="37" y="24" width="6" height="38" fill="#fbe69e"/><path d="M40 24c-8-10-16-2-8 0M40 24c8-10 16-2 8 0" fill="none" stroke="#fbe69e" stroke-width="3"/></svg>`,
   gingerbread: `<svg viewBox="0 0 80 80"><circle cx="40" cy="24" r="10" fill="#b4652f"/><path d="M22 38h36v8H48v18h-6V52h-4v12h-6V46H22z" fill="#b4652f"/><circle cx="40" cy="41" r="2" fill="#fff"/><circle cx="40" cy="47" r="2" fill="#fff"/></svg>`,
   fireworks: `<svg viewBox="0 0 80 80"><g stroke="#9e1f32" stroke-width="3" stroke-linecap="round"><line x1="40" y1="16" x2="40" y2="64"/><line x1="16" y1="40" x2="64" y2="40"/><line x1="23" y1="23" x2="57" y2="57"/><line x1="57" y1="23" x2="23" y2="57"/></g><circle cx="40" cy="40" r="6" fill="#fbe69e"/></svg>`,
-  candyCane: `<svg viewBox="0 0 80 80"><path d="M46 60V30a10 10 0 0 0-20 0v4" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="M46 60V30a10 10 0 0 0-20 0v4" fill="none" stroke="#fbe69e" stroke-width="8" stroke-dasharray="6 6" stroke-linecap="round"/></svg>`,
+candyCane: `<svg viewBox="0 0 80 80"><path d="M46 60V30a10 10 0 0 0-20 0v4" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/><path d="M46 60V30a10 10 0 0 0-20 0v4" fill="none" stroke="#4f7d42" stroke-width="8" stroke-dasharray="5 6" stroke-dashoffset="-3" stroke-linecap="butt"/></svg>`,  mug: `<svg viewBox="0 0 80 80"><polygon points="40,8.5 40.7,10.2 42.5,10.4 41.1,11.6 41.5,13.3 40,12.3 38.5,13.3 38.9,11.6 37.5,10.4 39.3,10.2" fill="#f7b948"/><circle cx="33" cy="14" r="1.4" fill="#f7b948"/><circle cx="47" cy="15" r="1.4" fill="#f7b948"/><path d="M56 33 H62.5 C66.5 33 68.5 36 68.5 41 V48 C68.5 53 66.5 56 62.5 56 H56" fill="none" stroke="#e83828" stroke-width="5" stroke-linecap="round"/><path d="M20 26 H58 V57 C58 63 50 67 39 67 C28 67 20 63 20 57 Z" fill="#ef3c2b"/><ellipse cx="39" cy="26" rx="19" ry="7.5" fill="#7ec2d4"/><ellipse cx="39" cy="26.5" rx="15.5" ry="5.5" fill="#9c512d"/><path d="M30 27 L24 16 C22 12.5 17 13 17 17.5 L17 20" fill="none" stroke="#fff9f2" stroke-width="4.5" stroke-linecap="round"/><path d="M30 27 L24 16 C22 12.5 17 13 17 17.5 L17 20" fill="none" stroke="#ef3c2b" stroke-width="4.5" stroke-dasharray="2.5 2.8"/><rect x="31" y="21.5" width="6" height="4.8" rx="1.4" transform="rotate(-8 34 24)" fill="#fdf5eb" stroke="#dfc6ae" stroke-width="0.6"/><rect x="41.5" y="23.5" width="6.2" height="5" rx="1.4" transform="rotate(10 44.5 26)" fill="#fdf5eb" stroke="#dfc6ae" stroke-width="0.6"/><rect x="34.5" y="26.8" width="5.4" height="3.8" rx="1.2" fill="#fffaf3" stroke="#dfc6ae" stroke-width="0.6"/><path d="M20.3 26.5 A19 7.5 0 0 0 57.7 26.5" fill="none" stroke="#7ec2d4" stroke-width="2.4" stroke-linecap="round"/><path d="M39 38.5 L33.5 46 H36.2 L31.5 52.5 H34.8 L30.5 58.5 H47.5 L43.2 52.5 H46.5 L41.8 46 H44.5 Z" fill="#88c7d9"/><circle cx="38.2" cy="45" r="1" fill="#ffd166"/><circle cx="40.8" cy="50" r="1" fill="#fff9f2"/><circle cx="36.8" cy="54.8" r="1" fill="#ffd166"/><polygon points="26,45.5 26.8,47.3 28.8,47.5 27.3,48.8 27.7,50.7 26,49.6 24.3,50.7 24.7,48.8 23.2,47.5 25.2,47.3" fill="#ffd166"/><polygon points="52,45.5 52.8,47.3 54.8,47.5 53.3,48.8 53.7,50.7 52,49.6 50.3,50.7 50.7,48.8 49.2,47.5 51.2,47.3" fill="#ffd166"/></svg>`,
+  mistletoe: `<svg viewBox="0 0 80 80"><g transform="rotate(0 40 42)"><path d="M40 42 C34 37 29 33 29 29 C32 26 32 22 30 18 C34 17 37 14 40 9 C43 14 46 17 50 18 C48 22 48 26 51 29 C51 33 46 37 40 42 Z" fill="#8fd494"/><line x1="40" y1="33" x2="40" y2="18" stroke="#c3efc6" stroke-width="2.2" stroke-linecap="round"/></g><g transform="rotate(-118 40 42)"><path d="M40 42 C34 37 29 33 29 29 C32 26 32 22 30 18 C34 17 37 14 40 9 C43 14 46 17 50 18 C48 22 48 26 51 29 C51 33 46 37 40 42 Z" fill="#7ec483"/><line x1="40" y1="33" x2="40" y2="18" stroke="#b6e6b9" stroke-width="2.2" stroke-linecap="round"/></g><g transform="rotate(118 40 42)"><path d="M40 42 C34 37 29 33 29 29 C32 26 32 22 30 18 C34 17 37 14 40 9 C43 14 46 17 50 18 C48 22 48 26 51 29 C51 33 46 37 40 42 Z" fill="#8fd494"/><line x1="40" y1="33" x2="40" y2="18" stroke="#c3efc6" stroke-width="2.2" stroke-linecap="round"/></g><circle cx="44.6" cy="41.2" r="5" fill="#b82535"/><circle cx="43.2" cy="39.6" r="1.2" fill="#fff9e2"/><circle cx="36.2" cy="38.6" r="5" fill="#d93242"/><circle cx="34.7" cy="37.1" r="1.2" fill="#fff9e2"/><circle cx="38.5" cy="46.6" r="5.2" fill="#eb4b5a"/><circle cx="37" cy="45" r="1.2" fill="#fff9e2"/></svg>`,  bell: `<svg viewBox="0 0 80 80"><circle cx="40" cy="16.5" r="3.2" fill="none" stroke="#e5b342" stroke-width="2.4"/><path d="M40 22 C28 22 24 31 23 43 C22 49 18 52.5 16 54.5 H64 C62 52.5 58 49 57 43 C56 31 52 22 40 22 Z" fill="#f6d379"/><path d="M47 29 C50 32 51 37 51.5 43" fill="none" stroke="#fff9e2" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="61" r="4.5" fill="#d97a2b"/><rect x="16" y="53" width="48" height="4" rx="2" fill="#e5b342"/><path d="M38 22 L27 33 L32 34 L39 24 Z" fill="#b82535"/><path d="M42 22 L53 33 L48 34 L41 24 Z" fill="#b82535"/><path d="M39 21 L26 14 C24 13 23 15 23 18 C23 21 24 23 26 22 Z" fill="#e03c4b"/><path d="M41 21 L54 14 C56 13 57 15 57 18 C57 21 56 23 54 22 Z" fill="#e03c4b"/><rect x="37" y="18" width="6" height="6" rx="2" fill="#b82535"/></svg>`,
+  pandulce: `<svg viewBox="0 0 80 80"><path d="M20 37 H56 V56 C56 60 48 62 38 62 C28 62 20 60 20 56 Z" fill="#9c501c"/><path d="M18 36 C18 25 26 21 38 21 C50 21 58 25 58 36 C58 39 50 40.5 38 40.5 C26 40.5 18 39 18 36 Z" fill="#c97232"/><circle cx="24" cy="31" r="1.1" fill="#fff9eb"/><circle cx="27.5" cy="27.5" r="1.1" fill="#fff9eb"/><circle cx="26" cy="34.5" r="1" fill="#fff9eb"/><circle cx="31" cy="25" r="1.1" fill="#fff9eb"/><circle cx="30" cy="30.5" r="1" fill="#fff9eb"/><circle cx="45" cy="25" r="1.1" fill="#fff9eb"/><circle cx="49" cy="27.5" r="1.1" fill="#fff9eb"/><circle cx="52" cy="31" r="1.1" fill="#fff9eb"/><circle cx="47" cy="31" r="1" fill="#fff9eb"/><circle cx="50.5" cy="34.5" r="1" fill="#fff9eb"/><path d="M38 24 L27 31 V58 C31 59.5 34.5 60 38 60 Z" fill="#fbe69e"/><path d="M38 24 L49 31 V58 C45 59.5 41.5 60 38 60 Z" fill="#f2cf6d"/><circle cx="32.5" cy="35" r="1.8" fill="#5c3317"/><circle cx="35" cy="42" r="1.7" fill="#d93848"/><circle cx="31.5" cy="48.5" r="1.7" fill="#68b870"/><circle cx="35" cy="54" r="1.8" fill="#5c3317"/><circle cx="43.5" cy="34.5" r="1.7" fill="#68b870"/><circle cx="41.5" cy="41.5" r="1.8" fill="#5c3317"/><circle cx="45" cy="47.5" r="1.7" fill="#d93848"/><circle cx="42" cy="53.5" r="1.7" fill="#68b870"/><path d="M38 19 C35.5 16.5 34.5 14 36 12 C37 10.5 37.5 9 38 7.5 C38.5 9 39 10.5 40 12 C41.5 14 40.5 16.5 38 19 Z" fill="#8fd494"/><path d="M37 19.5 C33.5 20.5 30 20 28 18 C26.5 17 25 16.5 23.5 16 C25 15 26.5 14.5 28.5 14.5 C31.5 14.5 34.5 16.5 37 19.5 Z" fill="#7ec483"/><path d="M39 19.5 C42.5 20.5 46 20 48 18 C49.5 17 51 16.5 52.5 16 C51 15 49.5 14.5 47.5 14.5 C44.5 14.5 41.5 16.5 39 19.5 Z" fill="#8fd494"/><circle cx="38" cy="15.5" r="2.7" fill="#d93242"/><circle cx="37.2" cy="14.7" r="0.7" fill="#fff9e2"/><circle cx="35.3" cy="19.5" r="2.7" fill="#eb4b5a"/><circle cx="34.5" cy="18.7" r="0.7" fill="#fff9e2"/><circle cx="40.7" cy="19.5" r="2.7" fill="#b82535"/><circle cx="39.9" cy="18.7" r="0.7" fill="#fff9e2"/><polygon points="39,51 55,51 57,64 36,64" fill="#fbe69e"/><path d="M55 51 C60 51 63 54 63 59 C63 62.5 60 64 57 64 Z" fill="#c97232"/><path d="M36 64 H57 C57 66.2 54 67 46.5 67 C39 67 36 66.2 36 64 Z" fill="#9c501c"/><circle cx="42" cy="55.5" r="1.5" fill="#5c3317"/><circle cx="48.5" cy="55" r="1.5" fill="#d93848"/><circle cx="45" cy="60" r="1.5" fill="#68b870"/><circle cx="52" cy="59.5" r="1.5" fill="#5c3317"/></svg>`,
   starSparkle: `<svg viewBox="0 0 80 80"><polygon points="40,14 47,32 66,34 51,46 56,64 40,54 24,64 29,46 14,34 33,32" fill="#fbe69e"/></svg>`
 };
 
