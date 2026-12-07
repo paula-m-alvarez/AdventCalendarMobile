@@ -842,6 +842,28 @@ body.theme-newyear .gift-base {
   80% { transform: scale(1.08) rotate(4deg); }
 }
 
+/* Regalo Verde Oliva (cinta dorada) */
+.gift-box-btn.box-green .gift-lid { background: #3e5224; }
+.gift-box-btn.box-green .gift-base { background: linear-gradient(160deg, #536b33 0%, #374820 100%); }
+
+/* Regalo Rosa Pastel (cinta bordó) */
+.gift-box-btn.box-pink .gift-lid { background: #e08d88; }
+.gift-box-btn.box-pink .gift-base { background: linear-gradient(160deg, #f5b4b0 0%, #dc8680 100%); }
+.gift-box-btn.box-pink .lid-ribbon,
+.gift-box-btn.box-pink .base-ribbon-v,
+.gift-box-btn.box-pink .base-ribbon-h { background: #9e1f32; }
+.gift-box-btn.box-pink .bow-loop { border-color: #9e1f32; background: rgba(158, 31, 50, 0.2); }
+.gift-box-btn.box-pink .bow-knot { background: #7c1625; }
+
+/* Regalo Amarillo Crema (cinta verde bosque) */
+.gift-box-btn.box-yellow .gift-lid { background: #e4c564; }
+.gift-box-btn.box-yellow .gift-base { background: linear-gradient(160deg, #fbe69e 0%, #dfb956 100%); }
+.gift-box-btn.box-yellow .lid-ribbon,
+.gift-box-btn.box-yellow .base-ribbon-v,
+.gift-box-btn.box-yellow .base-ribbon-h { background: #536b33; }
+.gift-box-btn.box-yellow .bow-loop { border-color: #536b33; background: rgba(83, 107, 51, 0.2); }
+.gift-box-btn.box-yellow .bow-knot { background: #3e5224; }
+
 /* Aparición suave del póster */
 .reveal-stage {
   animation: moviePopIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);

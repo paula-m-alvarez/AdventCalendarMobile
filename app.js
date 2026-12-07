@@ -317,8 +317,8 @@ function openGiftModal(movie, showGiftFirst) {
   posterImg.onerror = () => posterWrapper.classList.add('no-image');
   posterImg.src = movie.poster;
 
-  // Reseteamos estado de la caja de regalo
-  giftBoxBtn.classList.remove('unwrapping');
+// Reseteamos estado y aplicamos el color de la caja del día
+  giftBoxBtn.className = `gift-box-btn ${movie.boxColor}`;
   giftBoxBtn.disabled = false;
 
   if (showGiftFirst) {
