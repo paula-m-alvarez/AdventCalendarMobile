@@ -83,7 +83,7 @@ const MOVIES = [
     boxColor: 'box-red',
     cover: 'assets/covers/caja-07.png',
     fallbackSvg: 'santa',
-    titleEs: 'La estacion de la Felicidas',
+    titleEs: 'Realmenteamor',
     titleEn: 'Love Actually',
     poster: 'assets/posters/dia-07.jpg'
   },
