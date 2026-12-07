@@ -1060,3 +1060,44 @@ body.theme-newyear .gift-base {
 .gift-box-btn.box-fireworks .bow-knot {
   background: #6e1420;
 }
+
+/* =========================================
+   EFECTO DE NIEVE CAYENDO
+   ========================================= */
+.snow-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 35;
+}
+
+.snowflake {
+  position: absolute;
+  top: -24px;
+  color: #ffffff;
+  /* Halo celeste suave para que resalte sobre el fondo crema */
+  text-shadow:
+    0 1px 3px rgba(85, 125, 155, 0.55),
+    0 0 6px rgba(165, 210, 235, 0.9);
+  user-select: none;
+  will-change: transform;
+  animation: snowFall linear infinite;
+}
+
+/* En Año Nuevo brilla más cálido sobre el fondo oscuro */
+body.theme-newyear .snowflake {
+  text-shadow: 0 0 6px rgba(255, 248, 225, 0.75);
+}
+
+@keyframes snowFall {
+  0% {
+    transform: translate3d(0, -10px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(var(--sway, 25px), 52vh, 0) rotate(180deg);
+  }
+  100% {
+    transform: translate3d(calc(var(--sway, 25px) * -0.5), 106vh, 0) rotate(360deg);
+  }
+}

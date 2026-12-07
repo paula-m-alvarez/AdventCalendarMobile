@@ -482,3 +482,34 @@ if ('serviceWorker' in navigator) {
 renderCalendar();
 updateCountdown();
 setInterval(updateCountdown, 1000);
+
+function createSnowflakes() {
+  const container = document.getElementById('snow-container');
+  if (!container) return;
+
+  const symbols = ['❄', '❅', '•', '•'];
+  const count = 32;
+
+  for (let i = 0; i < count; i++) {
+    const flake = document.createElement('span');
+    flake.className = 'snowflake';
+    flake.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+    const size = (Math.random() * 0.65 + 0.55).toFixed(2);
+    const left = (Math.random() * 100).toFixed(2);
+    const duration = (Math.random() * 7 + 7).toFixed(2);
+    const delay = (Math.random() * -14).toFixed(2);
+    const sway = ((Math.random() - 0.5) * 70).toFixed(0);
+
+    flake.style.left = `${left}%`;
+    flake.style.fontSize = `${size}rem`;
+    flake.style.opacity = (Math.random() * 0.45 + 0.5).toFixed(2);
+    flake.style.animationDuration = `${duration}s`;
+    flake.style.animationDelay = `${delay}s`;
+    flake.style.setProperty('--sway', `${sway}px`);
+
+    container.appendChild(flake);
+  }
+}
+
+createSnowflakes();
