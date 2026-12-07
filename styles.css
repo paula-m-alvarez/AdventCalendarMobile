@@ -18,16 +18,19 @@
 
   --box-pink: #f5b4b0;
   --box-pink-num: #8b2635;
+
+  --box-blue: #365b6d;
+  --box-blue-num: #faf0e1;
 }
 
 /* Tema Año Nuevo (se activa automáticamente al llegar al Día 8) */
 body.theme-newyear {
-  --page-bg: #121524;
+  --page-bg: #2e2320;
   --title-color: #f6d379;
-  --text-main: #f8fafc;
-  --text-muted: #cbd5e1;
-  --banner-bg: rgba(255, 255, 255, 0.08);
-  --banner-border: rgba(246, 211, 121, 0.35);
+  --text-main: #faf3eb;
+  --text-muted: #dfd1c5;
+  --banner-bg: rgba(250, 243, 235, 0.09);
+  --banner-border: rgba(246, 211, 121, 0.42);
 }
 
 * {
@@ -68,7 +71,7 @@ body {
 }
 
 body.theme-newyear .lights-wire path {
-  stroke: #64748b;
+  stroke: #8c7668;
 }
 
 .bulbs-row {
@@ -319,6 +322,7 @@ body.theme-newyear .bulb:nth-child(even) {
 .box-green  { background-color: var(--box-green);  color: var(--box-green-num); }
 .box-red    { background-color: var(--box-red);    color: var(--box-red-num); }
 .box-pink   { background-color: var(--box-pink);   color: var(--box-pink-num); }
+.box-blue   { background-color: var(--box-blue);   color: var(--box-blue-num); }
 
 /* Fecha del mes en la esquina de cada caja */
 .day-date {
@@ -389,7 +393,6 @@ body.theme-newyear .bulb:nth-child(even) {
 /* Estado: Bloqueado */
 .day-card.locked {
   cursor: not-allowed;
-  filter: saturate(0.75) brightness(0.95);
 }
 
 .day-card.locked:active {
@@ -474,8 +477,8 @@ body.theme-newyear .bulb:nth-child(even) {
 }
 
 body.theme-newyear .modal-card {
-  background: #171b2e;
-  color: #f8fafc;
+  background: #3b2d29;
+  color: #faf3eb;
   border-color: #f6d379;
 }
 
@@ -655,7 +658,7 @@ body.theme-newyear .modal-tag {
   position: relative;
   width: 165px;
   height: 165px;
-  background: none;
+  background: transparent !important;
   border: none;
   cursor: pointer;
   display: flex;
@@ -664,6 +667,7 @@ body.theme-newyear .modal-tag {
   justify-content: flex-end;
   padding-top: 28px;
   animation: giftFloat 2.2s infinite ease-in-out;
+  box-shadow: none !important;
 }
 
 .gift-box-btn:active {
@@ -756,12 +760,12 @@ body.theme-newyear .modal-tag {
 
 /* En Año Nuevo el regalo pasa a negro elegante con cinta dorada */
 body.theme-newyear .gift-lid {
-  background: #28304d;
+  background: #6b2d37;
   border: 1px solid rgba(246, 211, 121, 0.4);
 }
 
 body.theme-newyear .gift-base {
-  background: linear-gradient(160deg, #1e243b 0%, #0f1322 100%);
+  background: linear-gradient(160deg, #542129 0%, #3d161c 100%);
   border: 1px solid rgba(246, 211, 121, 0.35);
 }
 
@@ -835,6 +839,10 @@ body.theme-newyear .gift-base {
 .gift-box-btn.box-green .gift-lid { background: #3e5224; }
 .gift-box-btn.box-green .gift-base { background: linear-gradient(160deg, #536b33 0%, #374820 100%); }
 
+/* Regalo Azul Pizarra (cinta dorada) */
+.gift-box-btn.box-blue .gift-lid { background: #274452; }
+.gift-box-btn.box-blue .gift-base { background: linear-gradient(160deg, #365b6d 0%, #223b47 100%); }
+
 /* Regalo Rosa Pastel (cinta bordó) */
 .gift-box-btn.box-pink .gift-lid { background: #e08d88; }
 .gift-box-btn.box-pink .gift-base { background: linear-gradient(160deg, #f5b4b0 0%, #dc8680 100%); }
@@ -879,4 +887,176 @@ body.theme-newyear .gift-base {
   padding: 0.32rem 0.75rem;
   border-radius: 999px;
   cursor: pointer;
+}
+
+/* =========================================
+   CAJA Y REGALO GALAXIA ESTRELLADA (31 DIC)
+   ========================================= */
+.box-gold-glitter {
+  background:
+    radial-gradient(ellipse at 22% 30%, rgba(246, 211, 121, 0.36) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 72%, rgba(214, 128, 168, 0.32) 0%, transparent 55%),
+    linear-gradient(135deg, #231934 0%, #3d2852 48%, #613c54 78%, #8c5e3c 100%);
+  color: #fff6d6;
+  box-shadow: 0 4px 18px rgba(246, 211, 121, 0.3);
+}
+
+/* Mantiene el color original del ícono con un halo luminoso suave */
+.box-gold-glitter .box-art {
+  filter: drop-shadow(0 0 8px rgba(255, 236, 168, 0.45));
+}
+
+/* Capa 1 de estrellas titilando */
+.box-gold-glitter::before,
+.gift-box-btn.box-gold-glitter .gift-base::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Cpath d='M20 8 L22 16 L30 18 L22 20 L20 28 L18 20 L10 18 L18 16 Z' fill='%23ffffff'/%3E%3Cpath d='M68 48 L69.5 54 L75.5 55.5 L69.5 57 L68 63 L66.5 57 L60.5 55.5 L66.5 54 Z' fill='%23ffe699'/%3E%3Ccircle cx='48' cy='24' r='1.3' fill='%23ffffff' opacity='0.85'/%3E%3Ccircle cx='28' cy='68' r='1.5' fill='%23ffd97d' opacity='0.9'/%3E%3Ccircle cx='78' cy='20' r='1' fill='%23ffffff' opacity='0.75'/%3E%3C/svg%3E");
+  background-size: 90px 90px;
+  animation: galaxyTwinkleA 2.2s infinite alternate ease-in-out;
+}
+
+/* Capa 2 de estrellas intercaladas (titilan a destiempo) */
+.box-gold-glitter::after,
+.gift-box-btn.box-gold-glitter .gift-base::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='110' viewBox='0 0 110 110'%3E%3Cpath d='M55 15 L57 23 L65 25 L57 27 L55 35 L53 27 L45 25 L53 23 Z' fill='%23fff4cc'/%3E%3Cpath d='M22 72 L23.5 78 L29.5 79.5 L23.5 81 L22 87 L20.5 81 L14.5 79.5 L20.5 78 Z' fill='%23ffffff'/%3E%3Cpath d='M88 78 L89 82 L93 83 L89 84 L88 88 L87 84 L83 83 L87 82 Z' fill='%23ffd166'/%3E%3Ccircle cx='85' cy='38' r='1.4' fill='%23ffffff' opacity='0.8'/%3E%3Ccircle cx='35' cy='42' r='1.1' fill='%23ffe8a3' opacity='0.85'/%3E%3C/svg%3E");
+  background-size: 110px 110px;
+  animation: galaxyTwinkleB 1.7s infinite alternate-reverse ease-in-out;
+}
+
+@keyframes galaxyTwinkleA {
+  0% { opacity: 0.25; transform: scale(0.98); }
+  100% { opacity: 1; transform: scale(1.02); }
+}
+
+@keyframes galaxyTwinkleB {
+  0% { opacity: 0.2; transform: scale(1.02); }
+  100% { opacity: 0.95; transform: scale(0.98); }
+}
+
+/* Paquete de regalo galaxia con cinta dorada */
+.gift-box-btn.box-gold-glitter .gift-lid {
+  background: linear-gradient(135deg, #2d2042 0%, #523463 100%);
+  border: 1px solid rgba(246, 211, 121, 0.45);
+}
+
+.gift-box-btn.box-gold-glitter .gift-base {
+  background:
+    radial-gradient(ellipse at 25% 30%, rgba(246, 211, 121, 0.36) 0%, transparent 55%),
+    linear-gradient(135deg, #231934 0%, #3d2852 50%, #6b4356 100%);
+  border: 1px solid rgba(246, 211, 121, 0.4);
+}
+
+.gift-box-btn.box-gold-glitter .lid-ribbon,
+.gift-box-btn.box-gold-glitter .base-ribbon-v,
+.gift-box-btn.box-gold-glitter .base-ribbon-h {
+  background: #f6d379;
+  z-index: 2;
+}
+
+.gift-box-btn.box-gold-glitter .bow-loop {
+  border-color: #f6d379;
+  background: rgba(246, 211, 121, 0.25);
+}
+
+.gift-box-btn.box-gold-glitter .bow-knot {
+  background: #e5b94c;
+}
+
+/* =========================================
+   CAJA FUEGOS ARTIFICIALES (31 DIC)
+   ========================================= */
+.box-fireworks {
+  background: linear-gradient(135deg, #171a30 0%, #272344 55%, #3d243b 100%);
+  color: #fff6d6;
+  box-shadow: 0 4px 18px rgba(255, 209, 102, 0.28);
+}
+
+.box-fireworks .box-art {
+  filter: drop-shadow(0 0 8px rgba(255, 228, 140, 0.45));
+}
+
+/* Estallido izquierdo en la caja del 31 (Dorado y Coral) */
+.day-card.box-fireworks::before {
+  content: '';
+  position: absolute;
+  top: 12%;
+  left: 20%;
+  width: 72px;
+  height: 72px;
+  pointer-events: none;
+  z-index: 1;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg stroke='%23ffd166' stroke-width='2.5' stroke-linecap='round'%3E%3Cline x1='50' y1='10' x2='50' y2='30'/%3E%3Cline x1='50' y1='70' x2='50' y2='90'/%3E%3Cline x1='10' y1='50' x2='30' y2='50'/%3E%3Cline x1='70' y1='50' x2='90' y2='50'/%3E%3Cline x1='22' y1='22' x2='36' y2='36'/%3E%3Cline x1='64' y1='64' x2='78' y2='78'/%3E%3Cline x1='78' y1='22' x2='64' y2='36'/%3E%3Cline x1='36' y1='64' x2='22' y2='78'/%3E%3C/g%3E%3Cg fill='%23ff758f'%3E%3Ccircle cx='50' cy='5' r='2.5'/%3E%3Ccircle cx='50' cy='95' r='2.5'/%3E%3Ccircle cx='5' cy='50' r='2.5'/%3E%3Ccircle cx='95' cy='50' r='2.5'/%3E%3Ccircle cx='18' cy='18' r='2.2'/%3E%3Ccircle cx='82' cy='82' r='2.2'/%3E%3Ccircle cx='82' cy='18' r='2.2'/%3E%3Ccircle cx='18' cy='82' r='2.2'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='3.5' fill='%23ffffff'/%3E%3C/svg%3E");
+  animation: fireworkPop 2.4s infinite ease-out;
+}
+
+/* Estallido derecho en la caja del 31 (Blanco cálido y Dorado) */
+.day-card.box-fireworks::after {
+  content: '';
+  position: absolute;
+  top: 10%;
+  right: 14%;
+  width: 78px;
+  height: 78px;
+  pointer-events: none;
+  z-index: 1;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg stroke='%23ffffff' stroke-width='2.3' stroke-linecap='round' stroke-dasharray='8 5'%3E%3Cline x1='50' y1='8' x2='50' y2='34'/%3E%3Cline x1='50' y1='66' x2='50' y2='92'/%3E%3Cline x1='8' y1='50' x2='34' y2='50'/%3E%3Cline x1='66' y1='50' x2='92' y2='50'/%3E%3Cline x1='20' y1='20' x2='38' y2='38'/%3E%3Cline x1='62' y1='62' x2='80' y2='80'/%3E%3Cline x1='80' y1='20' x2='62' y2='38'/%3E%3Cline x1='38' y1='62' x2='20' y2='80'/%3E%3C/g%3E%3Cg fill='%23ffd166'%3E%3Ccircle cx='35' cy='14' r='2.2'/%3E%3Ccircle cx='65' cy='14' r='2.2'/%3E%3Ccircle cx='86' cy='35' r='2.2'/%3E%3Ccircle cx='86' cy='65' r='2.2'/%3E%3Ccircle cx='65' cy='86' r='2.2'/%3E%3Ccircle cx='35' cy='86' r='2.2'/%3E%3Ccircle cx='14' cy='65' r='2.2'/%3E%3Ccircle cx='14' cy='35' r='2.2'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='3' fill='%23ffd166'/%3E%3C/svg%3E");
+  animation: fireworkPop 2.4s infinite ease-out 1.2s;
+}
+
+@keyframes fireworkPop {
+  0% {
+    transform: scale(0.25) rotate(0deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  75% {
+    transform: scale(1.18) rotate(12deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.3) rotate(18deg);
+    opacity: 0;
+  }
+}
+
+/* Paquete de regalo limpio en el popup (dorado champagne + cinta bordó) */
+.gift-box-btn.box-fireworks .gift-lid {
+  background: linear-gradient(135deg, #d9a74a 0%, #f7dc88 50%, #c99336 100%);
+  border: 1px solid rgba(255, 243, 200, 0.5);
+}
+
+.gift-box-btn.box-fireworks .gift-base {
+  background: linear-gradient(135deg, #c99336 0%, #ebd07a 45%, #b88028 100%);
+  border: 1px solid rgba(255, 243, 200, 0.45);
+}
+
+.gift-box-btn.box-fireworks .lid-ribbon,
+.gift-box-btn.box-fireworks .base-ribbon-v,
+.gift-box-btn.box-fireworks .base-ribbon-h {
+  background: #8f1d2c;
+  z-index: 2;
+}
+
+.gift-box-btn.box-fireworks .bow-loop {
+  border-color: #8f1d2c;
+  background: rgba(143, 29, 44, 0.25);
+}
+
+.gift-box-btn.box-fireworks .bow-knot {
+  background: #6e1420;
 }

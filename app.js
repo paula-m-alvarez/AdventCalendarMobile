@@ -80,7 +80,7 @@ const MOVIES = [
     dateNum: '24',
     month: 'DIC',
     phase: 'Navidad',
-    boxColor: 'box-red',
+    boxColor: 'box-gold-glitter',
     cover: 'assets/covers/caja-07.png',
     fallbackSvg: 'santa',
     titleEs: 'Realmenteamor',
@@ -135,14 +135,14 @@ const MOVIES = [
     fallbackSvg: 'gingerbread',
     titleEs: 'Noelle',
     titleEn: 'Noelle',
-    poster: 'assets/posters/dia-11.jpg'
+    poster: 'assets/posters/dia-11.jpeg'
   },
   {
     day: 12,
     dateNum: '29',
     month: 'DIC',
     phase: 'Año Nuevo',
-    boxColor: 'box-yellow',
+    boxColor: 'box-blue',
     cover: 'assets/covers/caja-12.png',
     fallbackSvg: 'fireworks',
     titleEs: 'El diario de Bridget Jones',
@@ -166,7 +166,7 @@ const MOVIES = [
     dateNum: '31',
     month: 'DIC',
     phase: 'Año Nuevo',
-    boxColor: 'box-green',
+    boxColor: 'box-fireworks',
     cover: 'assets/covers/caja-14.png',
     fallbackSvg: 'starSparkle',
     titleEs: 'Palm Springs',
@@ -222,7 +222,7 @@ function updateTheme(unlockedCount) {
 
   if (isNewYear) {
     badge.textContent = '✨ Especial Año Nuevo';
-    metaTheme.setAttribute('content', '#121524');
+    metaTheme.setAttribute('content', '#2e2320');
   } else {
     badge.textContent = '🎄 Especial Navidad';
     metaTheme.setAttribute('content', '#faf0e1');
@@ -345,18 +345,17 @@ document.getElementById('gift-box-btn').addEventListener('click', () => {
   giftBoxBtn.disabled = true;
   giftBoxBtn.classList.add('unwrapping');
 
-  // Guarda el día como abierto si es la primera vez
   if (!state.openedDays.includes(currentModalMovie.day)) {
     state.openedDays.push(currentModalMovie.day);
     saveState(state);
     renderCalendar();
   }
 
-  // Espera a que termine de saltar la tapa, tira confeti y revela el póster
+  // Espera a que salte la tapa, dispara fuegos artificiales y muestra el póster
   setTimeout(() => {
     giftStage.hidden = true;
     revealStage.hidden = false;
-    launchConfetti(currentModalMovie.day >= 8);
+    launchConfetti(currentModalMovie.day);
   }, 560);
 });
 
@@ -374,8 +373,40 @@ function closeModal() {
   currentModalMovie = null;
 }
 
-function launchConfetti(isNewYear) {
+function launchConfetti(day) {
   if (typeof confetti !== 'function') return;
+
+  // Fuegos artificiales (estallidos circulares de chispas) para el 31 de diciembre
+  if (day === 14) {
+    const fireworkDefaults = {
+      spread: 360,
+      ticks: 70,
+      gravity: 0.85,
+      decay: 0.91,
+      startVelocity: 32,
+      shapes: ['circle'],
+      scalar: 0.8,
+      zIndex: 999
+    };
+
+    const launchBurst = (x, y, colors) => {
+      confetti({
+        ...fireworkDefaults,
+        particleCount: 65,
+        origin: { x, y },
+        colors
+      });
+    };
+
+    launchBurst(0.25, 0.32, ['#ffd166', '#ffffff', '#ff9f1c']);
+    setTimeout(() => launchBurst(0.75, 0.28, ['#ff6b6b', '#ffd166', '#ffffff']), 250);
+    setTimeout(() => launchBurst(0.5, 0.22, ['#ffd166', '#4ecdc4', '#ffffff']), 520);
+    setTimeout(() => launchBurst(0.32, 0.42, ['#ff8fa3', '#ffe066', '#ffffff']), 800);
+    setTimeout(() => launchBurst(0.7, 0.4, ['#ffd166', '#ffffff', '#f4a261']), 1050);
+    return;
+  }
+
+  const isNewYear = day >= 8;
   const colors = isNewYear
     ? ['#ffd166', '#ffffff', '#f4a261']
     : ['#9e1f32', '#536b33', '#fbe69e', '#f5b4b0'];
@@ -384,7 +415,8 @@ function launchConfetti(isNewYear) {
     particleCount: 85,
     spread: 70,
     origin: { y: 0.62 },
-    colors
+    colors,
+    zIndex: 999
   });
 }
 
