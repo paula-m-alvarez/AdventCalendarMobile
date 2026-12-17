@@ -15,8 +15,8 @@ const MOVIES = [
     boxColor: 'box-yellow',
     cover: 'assets/covers/caja-01.png',
     fallbackSvg: 'mug',
-    titleEs: 'Algo de Tiffany',
-    titleEn: 'Something from Tiffanys',
+    titleEs: 'While You Were Sleeping',
+    titleEn: 'Mientras dormías',
     poster: 'assets/posters/dia-01.jpg'
   },
   {
